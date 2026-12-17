@@ -2,6 +2,9 @@
 
 Catálogo digital mobile-first para **Preston Clothing (@preston_clothing_)**: streetwear urbano, bolsa de consulta sin registro y envío de la solicitud directo a WhatsApp con foto, talla y referencia de cada prenda.
 
+- **Demo en vivo:** <https://thessaii.github.io/preston-clothing-catalogo/>
+- **Repositorio:** <https://github.com/TheSSaii/preston-clothing-catalogo>
+
 > **Filosofía:** cero fricción. El cliente entra desde el link de Instagram, explora el drop, elige tallas, arma su consulta y la envía por WhatsApp. No hay cuentas, pasarelas de pago ni backend.
 
 ---
@@ -174,11 +177,13 @@ export const STORE = {
 │   │   ├── useConsultation.ts  # Bolsa + localStorage + validación de stock
 │   │   └── useDialog.ts        # Foco, Escape, scroll lock y focus trap
 │   ├── lib/
-│   │   ├── whatsapp.ts         # Plantilla y URLs de wa.me
+│   │   ├── assets.ts           # Rutas de imagen con soporte de base path (GitHub Pages)
+│   │   ├── whatsapp.ts         # Plantilla y URLs absolutas de wa.me
 │   │   └── format.ts           # srcSet y etiquetas
 │   ├── components/             # Header, Hero, Catalog, BagDrawer, QuickView, etc.
 │   ├── index.css               # Tailwind + sistema visual completo
 │   └── main.tsx
+├── .github/workflows/deploy.yml # Build + publicación automática en GitHub Pages
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
@@ -188,17 +193,27 @@ export const STORE = {
 
 ## 8. Despliegue
 
-El resultado de `npm run build` es estático (`dist/`), listo para Vercel, Netlify, Cloudflare Pages, GitHub Pages o cualquier hosting de archivos.
+La demo está publicada con **GitHub Pages** mediante el workflow `.github/workflows/deploy.yml`: cada push a `main` (o una ejecución manual desde Actions) compila con `VITE_BASE_PATH=/preston-clothing-catalogo/` y publica `dist/`.
 
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
+- **URL:** <https://thessaii.github.io/preston-clothing-catalogo/>
+- **Repo:** <https://github.com/TheSSaii/preston-clothing-catalogo>
+- **Build local equivalente:** `VITE_BASE_PATH=/preston-clothing-catalogo/ npm run build`
+- **Build para dominio raíz / Vercel / Netlify:** `npm run build` (sin `VITE_BASE_PATH`)
 - **Node:** 20.19+ o 22.12+ (recomendado 22 LTS).
 
-Antes de publicar:
+Para redesplegar:
 
-1. Sirve el sitio en el dominio final con **HTTPS** (WhatsApp necesita URLs públicas; `localhost` no sirve para la vista previa de fotos).
-2. Actualiza en `index.html` las etiquetas `og:image` y `twitter:image` con la URL absoluta de tu dominio + `/images/og-cover.jpg`.
-3. Revisa que las fotos de `public/images/products/` sean accesibles públicamente (por ejemplo, `https://tudominio.com/images/products/yout-star-tee-960.jpg`).
+```bash
+git add .
+git commit -m "cambios en el catálogo"
+git push origin main
+```
+
+Notas de publicación:
+
+1. El sitio ya está bajo **HTTPS** y las fotos son públicamente accesibles; el mensaje de WhatsApp usa URLs absolutas del tipo `https://thessaii.github.io/preston-clothing-catalogo/images/products/yout-star-tee-960.jpg`.
+2. Si se conecta un dominio propio (ej. `prestonclothing.com`), actualiza `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`), cambia `VITE_BASE_PATH` a `/` en el workflow y agrega el dominio en GitHub Pages → Custom domain.
+3. Si se publica en Vercel/Netlify con dominio raíz, no se necesita `VITE_BASE_PATH`; las rutas de imagen se resuelven con `src/lib/assets.ts`.
 
 ---
 
