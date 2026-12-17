@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+
+# Capturas de referencia originales (no se publican en el repo)
+Pasted*.png
