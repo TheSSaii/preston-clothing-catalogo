@@ -95,6 +95,10 @@ export function Footer() {
           </div>
         </div>
 
+        <p className="footer-small" style={{ maxWidth: "none", marginTop: "2rem" }}>
+          Propuesta no oficial, sin afiliación con la marca; se retira a solicitud del negocio.
+        </p>
+
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Preston Clothing. Todos los derechos reservados.</p>
           <p>

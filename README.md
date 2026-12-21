@@ -1,5 +1,9 @@
 # Preston Clothing — Catálogo Web
 
+> **Propuesta no oficial.** Demo de portafolio sin afiliación con la marca; se retira a solicitud del negocio.
+
+![Vista previa del catálogo de Preston Clothing](docs/preview.jpg)
+
 Catálogo digital mobile-first para **Preston Clothing (@preston_clothing_)**: streetwear urbano, bolsa de consulta sin registro y envío de la solicitud directo a WhatsApp con foto, talla y referencia de cada prenda.
 
 - **Demo en vivo:** <https://thessaii.github.io/preston-clothing-catalogo/>
